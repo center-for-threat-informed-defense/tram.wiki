@@ -43,9 +43,6 @@ TRAM has integrated Machine Learning models into a Web UI and as part of Jupyter
   - [Machine Learning Development](#machine-learning-development)
     - [Existing ML Models](#existing-ml-models)
     - [Creating Your Own ML Model](#creating-your-own-ml-model)
-  - [How do I contribute?](#how-do-i-contribute)
-    - [Contribute Training Data](#contribute-training-data)
-  - [Notice](#notice)
 
 ## Installation
 
