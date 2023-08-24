@@ -5,10 +5,10 @@ TRAM enables researchers to test and refine Machine Learning (ML) models for ide
 
 Through research into automating the mapping of cyber threat intel reports to ATT&CK, TRAM aims to reduce cost and increase the effectiveness of integrating ATT&CK  across the CTI community. Threat intel providers, threat intel platforms, and analysts can use TRAM to integrate ATT&CK more easily and consistently into their products.
 
-The purpose of this wiki is to describe the Center for Threat Informed Defense research, provide reference information on data annotation process and ML fine-tuning activities, and to enable users to recreate the experiments and further the research. 
+The purpose of this Wiki is to describe the Center for Threat Informed Defense research, provide reference information on data annotation process and ML fine-tuning activities, and to enable users to recreate the experiments and further the research. 
 
 ## Background
-Mapping TTPs found in CTI reports to MITRE ATT&CK is difficult, error prone, and time-consuming. This release is focused on improving the models that are used in TRAM to perform text classification. The goals of our project can be divided into three areas: having a streamlined approach to generating customized training data through expert annotation, providing high quality training data, and incorporating the best-performing LLM into TRAM. 
+Mapping TTPs found in CTI reports to MITRE ATT&CK is difficult, error prone, and time-consuming. Our goals to improve the models that are used in TRAM to perform text classification can be divided into three areas: streamline the generation of customized training sets through data annotation, providing high quality training data, and incorporating the best-performing Large Language Model (LLM) into TRAM. 
 
 * **Data annotation:** Recommended annotation tool features and best practices guide 
 * **High-quality model training data:**  Annotated 150 reports containing 4,070 technique-labeled sentences out of 19,011 total samples
