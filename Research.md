@@ -46,7 +46,7 @@ The results show SciBERT performs best during the first epoch and reaches peak p
 The fine-tuned SciBERT model shows improvement over the logistic regression model in all but one area where we measured precision, recall, and F1-score. For TRAM users this means our new LLM correctly identified the correct ATT&CK technique 88 of 100 times; and missed finding 12 techniques out of 100 samples. F1 score indicates a balance between precision and recall scores.
 
 ## TRAM Tool
-Follow the instructions in the [README](https://github.com/center-for-threat-informed-defense/tram/blob/main/README.md) to pull the container images. 
+Follow the [installation](https://github.com/center-for-threat-informed-defense/tram/wiki#installation) instructions to pull the container images. 
 
 ### TRAM Jupyter Notebook
 
