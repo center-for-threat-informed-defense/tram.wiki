@@ -1,4 +1,4 @@
-## Installation
+# Web Application
 
 1. Install Docker tools:
     * Docker: <https://docs.docker.com/get-docker/>
@@ -7,19 +7,17 @@
       shows, "CONTAINER ID   IMAGE     COMMAND" on the first line, then it is
       running. If it says, "cannot connect to Docker daemon," then Docker is not
       running.
-2. Download docker-compose.yml for TRAM, using [this
-   link](https://raw.githubusercontent.com/center-for-threat-informed-defense/tram/787143e4f41f40e4aeb72d811a9d4297c03364d9/docker/docker-compose.yml)
-   or using curl:
+2. Download the latest [`docker-compose.yml`](https://github.com/center-for-threat-informed-defense/tram/blob/main/docker/docker-compose.yml) from the GitHub repo, or run this command to download it from the command line:
 
     ```shell
-    $ curl -O https://raw.githubusercontent.com/center-for-threat-informed-defense/tram/787143e4f41f40e4aeb72d811a9d4297c03364d9/docker/docker-compose.yml
+    $ curl -O https://github.com/center-for-threat-informed-defense/tram/raw/main/docker/docker-compose.yml
     ```
 
-3. If desired, edit the settings in `docker-compose.yml`. See
-   [docker/README.md](docker/README.md) for more information.
+3. Edit the settings in `docker-compose.yml`. See
+   [Environment Variables](#environment-variables) for more information.
 4. Use Docker Compose to start the TRAM containers.
     * Run this command from the same directory where you downloaded
-      `docker-compose.yml`.
+      `docker-compose.yml`:
         ```shell
         $ docker-compose up
         ```
@@ -41,7 +39,62 @@
 6. To shut down TRAM, type <kbd>Ctrl+C</kbd> in the shell where `docker-compose
    up` is running.
 
-### Air Gap Installation
+# Environment Variables
+
+The following variables can be customized in your `docker-compose.yml`.
+
+<table>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Required<th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>ALLOWED_HOSTS</code></td>
+      <td>Yes<td>
+      <td>A list of hostnames that TRAM can be served from.</td>
+    </tr>
+    <tr>
+      <td><code>DJANGO_SUPERUSER_USERNAME</code></td>
+      <td>Yes<td>
+      <td>The username for the TRAM super user (the default account you sign in with).</td>
+    </tr>
+    <tr>
+      <td><code>DJANGO_SUPERUSER_PASSWORD</code></td>
+      <td>Yes<td>
+      <td>The password for the TRAM super user.</td>
+    </tr>
+    <tr>
+      <td><code>DJANGO_SUPERUSER_EMAIL</code></td>
+      <td>Yes<td>
+      <td>The email address for the TRAM super user. (Not used in pratice, doesn't need to be a real address.)</td>
+    </tr>
+    <tr>
+      <td><code>DATA_DIRECTORY</code></td>
+      <td>No<td>
+      <td>Any ML data and DB data is stored at the path indicated at this environment variable. Defaults to <code>./data</code>.</td>
+    </tr>
+    <tr>
+      <td><code>SECRET_KEY</code></td>
+      <td>No<td>
+      <td>
+        A cryptographic secret used by Django. This secret can be generated using this command:
+        <code>$ python3 -c "import secrets; print(secrets.token_urlsafe())"</code>
+        If not provided, then a random secret is created at startup.
+      </td>
+    </tr>
+    <tr>
+      <td><code>DEBUG</code></td>
+      <td>No<td>
+      <td>Set to `true` or `yes` to enable Django debug mode, otherwise debug mode is disabled.</td>
+    </tr>
+  </tbody>
+</table>
+
+# Air Gap Installation
 
 If you are unable to pull images from Docker Hub (i.e. due to corporate
 firewall, airgap, etc.), it is possible to download the images and move them
@@ -90,9 +143,9 @@ onto the Docker host manually:
 
 7. From this point, you can follow the main installation instructions above.
 
-## Installation Troubleshooting
+# Troubleshooting
 
-### \[97438\] Failed to execute script docker-compose
+## \[97438\] Failed to execute script docker-compose
 
 If you see this stack trace:
 
