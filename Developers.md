@@ -1,9 +1,7 @@
-## For Developers
-
-### Developer Setup
+# Developer Setup
 
 The following steps are only required for local development and testing. The
-containerized version is recommended for non-developers.
+containerized version is recommended for production use.
 
 1. Install the following packages using your OS package manager (apt, yum, homebrew, etc.):
    1. make
@@ -88,7 +86,9 @@ containerized version is recommended for non-developers.
      tram pipeline run
      ```
 
-### Makefile Targets
+# Makefile Targets
+
+The repository includes a `Makefile` that includes handy shortcuts for common development tasks:
 
 - Run TRAM application
   - `make start-container`
@@ -111,6 +111,8 @@ containerized version is recommended for non-developers.
 - Run unit tests, safety, and bandit locally
   - `make test`
 
+# Testing
+
 The automated test suite runs inside `tox`, which guarantees a consistent testing
 environment, but also has considerable overhead. When writing code, it may be
 useful to run `pytest` directly, which is considerably faster and can also be
@@ -130,7 +132,7 @@ $ pytest tests/ -k test_mapping_repr_is_correct
 $ pytest --cov=tram --cov-report=term-missing tests/
 ```
 
-### Custom CA Certificate
+# Custom CA Certificate
 
 If you are building the container in an environment that intercepts SSL
 connections, you can specify a root CA certificate to inject into the container
@@ -158,7 +160,7 @@ SHA1 Fingerprint=C7:E0:F9:69:09:A4:A3:E7:A9:76:32:5F:68:79:9A:85:FD:F9:B3:BD
 After exporting these two variables, you can run `make build-container` as usual
 and the TRAM container will contain your specified root certificate.
 
-### Making API Calls
+# Making API Calls
 
 To make API calls, you first need to use a valid username and password to obtain
 an API token by calling the `/api/token/` endpoint.
@@ -200,28 +202,27 @@ curl -X POST -H "Content-type: application/json" \
 }
 ```
 
-## Machine Learning Development
+# Machine Learning Development
 
 All source code related to machine learning is located in TRAM
 [src/tram/ml](https://github.com/center-for-threat-informed-defense/tram/tree/master/src/tram/ml).
 
-### Existing ML Models
+## Existing ML Models
 
-TRAM has four machine learning models that can be used out-of-the-box:
+TRAM has five machine learning models that can be used out-of-the-box:
 
-1. LogisticRegressionModel - Uses SKLearn's [Logistic
-   Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html).
-2. NaiveBayesModel - Uses SKLearn's [Multinomial
-   NB](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.MultinomialNB.html#sklearn.naive_bayes.MultinomialNB).
-3. Multilayer Perception - Uses SKLearn's
-   [MLPClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html).
-4. DummyModel - Uses SKLearn's [Dummy
-   Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html#sklearn.dummy.DummyClassifier)
-   for testing purposes.
+* SKLearn models
+    1. LogisticRegressionModel - Uses SKLearn's [Logistic Regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html).
+    2. NaiveBayesModel - Uses SKLearn's [Multinomial NB](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.MultinomialNB.html#sklearn.naive_bayes.MultinomialNB).
+    3. Multilayer Perception - Uses SKLearn's [MLPClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html).
+    4. DummyModel - Uses SKLearn's [Dummy
+     Classifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html#sklearn.dummy.DummyClassifier) for testing purposes.
+* Large Language Models (PyTorch)
+    1. BERT Classifier - Uses Huggingface's transformers library with a fine-tuned BERT model.
 
-All ML models are implemented as an SKLearn Pipeline. Other types of models can be added in the future if there is a need.
+The SKLearn models are each implemented as an SKLearn Pipeline. Machine learning engineers will find that it's pretty easy to plug in a new SKLearn model (see [Creating Your Own SKLearn Model](#creating-your-own-sklearn-model)).
 
-### Creating Your Own ML Model
+## Creating Your Own SKLearn Model
 
 In order to write your own model, take the following steps:
 
