@@ -32,9 +32,9 @@
         ```
     * _Note: the log shows the IP address 0.0.0.0, but TRAM requires connections to use one of the hostnames defined in the `ALLOWED_HOSTS` environment variable._
 
-5. Navigate to <http://localhost:8000/> and login using the username and
-   password specified in `docker-compose.yml`.
-   ![TRAM Web UI Login Page](https://user-images.githubusercontent.com/2951827/129959436-d36e8d1f-fe74-497e-b549-a74be8d140ca.png)
+5. Navigate to <http://localhost:8000/> and login using the username `djangoSuperuser` and
+   the password that you specified in `docker-compose.yml`.
+   ![Screenshot 2023-08-27 at 7 26 18 PM](https://github.com/center-for-threat-informed-defense/tram/assets/320904/1da07cce-7d7b-4deb-8e0c-0b87ce1b9e9c)
 
 6. To shut down TRAM, type <kbd>Ctrl+C</kbd> in the shell where `docker-compose
    up` is running.
