@@ -1,6 +1,6 @@
 # Introduction
 
-![TRAM home screen](https://github.com/center-for-threat-informed-defense/tram-private/assets/320904/042b8342-f20e-4aeb-b557-0c31762398d1)
+![TRAM home screen](https://github.com/center-for-threat-informed-defense/tram/assets/320904/659dc647-d33b-4a29-8599-9492d752d2fe)
 
 Threat Report ATT&CK Mapper (TRAM) is an open-source platform designed to to reduce cost and increase the effectiveness of integrating ATT&CK  across the CTI community. It does this by automating the mapping of cyber threat intelligence (CTI) reports to MITRE ATT&CK®. Threat intel analysts, providers, and platforms can use TRAM to integrate ATT&CK more easily and consistently into their products.
 
