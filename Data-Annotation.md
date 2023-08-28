@@ -4,7 +4,7 @@ Data annotation is cognitively taxing, time-intensive, and resource-expensive. U
 
 The full CTI reports and the indices (along with technique labels) are provided in MJSON format, which comes directly from the [MITRE Annotation Toolkit](https://mat-annotation.sourceforge.net/). We also included `single-label.json` and the `multi-label.json` files for training models.
 
-![Comparison of multi-label annotation at sentence and phrase-level](https://github.com/center-for-threat-informed-defense/tram-private/assets/94643257/b865d613-ca47-4345-a774-9012b43f0619)
+![Comparison of multi-label annotation at sentence and phrase-level](https://github.com/center-for-threat-informed-defense/tram/assets/320904/58ae9ca8-fcd9-49f5-bce2-1e0103fc40e5)
 
 The `multi-label.json` file contains sentence-level annotation, whereas the `single-label.json` file contains phrase-level annotations. Multi-label is more flexible in terms of the model being able to detect text referencing multiple techniques in close proximity, but we only had sufficient data for single-label experiments to yield acceptable results. As we continue to label additional training data, we can improve the model’s ability to detect multiple adversary TTPs in a sentence or phrase in the future. 
 
@@ -16,6 +16,6 @@ With the annotations produced during this effort, we have the whole documents, a
 
 The below annotation dataset table of results shows multi-label results from experiments ran with SciBERT.
 
-![precision (p), recall (r), and F1-scores for SciBERT multi-class multi-label model](https://github.com/center-for-threat-informed-defense/tram-private/assets/94643257/70187a60-705d-4f1b-a30b-9b366c58a667)
+![precision (p), recall (r), and F1-scores for SciBERT multi-class multi-label model](https://github.com/center-for-threat-informed-defense/tram/assets/320904/196f69b5-3771-42cd-8032-ec5b6e5e6788)
 
 The multi-label approach is more flexible, but the model performance results aren’t good enough to use in production and could likely see improvement with more data.
