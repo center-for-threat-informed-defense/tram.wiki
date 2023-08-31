@@ -64,21 +64,30 @@ containerized version is recommended for production use.
     tram pipeline train --model nn_cls
     ```
 
-9.  Create a superuser (web login)
+9. Download the pre-trained BERT model.
+
+    ```sh
+    curl -L "https://ctidtram.blob.core.windows.net/tram-models/single-label-202308303/config.json" \
+        -o data/ml-models/bert_model/config.json
+    curl -L "https://ctidtram.blob.core.windows.net/tram-models/single-label-202308303/pytorch_model.bin" \
+        -o data/ml-models/bert_model/pytorch_model.bin
+    ```
+
+10.  Create a superuser (web login)
 
     ```sh
     tram createsuperuser
     ```
 
-10. Run the application server
+11. Run the application server
 
     ```sh
     DJANGO_DEBUG=1 tram runserver
     ```
 
-11. Open the application in your web browser.
+12. Open the application in your web browser.
     1. Navigate to <http://localhost:8000> and use the superuser to log in
-12. In a separate terminal window, run the ML pipeline
+13. In a separate terminal window, run the ML pipeline
 
      ```sh
      cd tram/
