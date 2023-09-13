@@ -10,7 +10,7 @@
 2. Download the latest [`docker-compose.yml`](https://github.com/center-for-threat-informed-defense/tram/blob/main/docker/docker-compose.yml) from the GitHub repo, or run this command to download it from the command line:
 
     ```shell
-    $ curl -O https://github.com/center-for-threat-informed-defense/tram/raw/main/docker/docker-compose.yml
+    $ curl -LO https://github.com/center-for-threat-informed-defense/tram/raw/main/docker/docker-compose.yml
     ```
 
 3. Edit the settings in `docker-compose.yml`. See
