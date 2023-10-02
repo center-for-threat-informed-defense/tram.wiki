@@ -42,7 +42,7 @@ To confirm our hypothesis that LLMs could have better performance we needed a wa
 Each of these three metrics are calculated for each individual ATT&CK technique. When talking about the aggregate performance of the whole model, we can take the micro or macro average. The micro average is where we treat each instance the same, and calculate precision, recall, and F1 based on true positives, false positives, and false negatives across every technique. The macro average is where we treat each technique the same (even if it appears more or less often than other techniques) and take the precision, recall, and F1 scores that are already calculated, and take the average of each.
 
 <figure>
-<img width="936" alt="Typical metrics for Machine Learning performance" src="https://github.com/center-for-threat-informed-defense/tram-private/assets/94643257/47e8572a-3a5a-4d5c-8e40-401da27a24f3">
+<img width="936" alt="Typical metrics for Machine Learning performance" src="https://github.com/center-for-threat-informed-defense/tram/assets/320904/6c9f933e-1834-4210-b303-34f87441d921">
 <br>
 <figcaption align="center">Typical metrics for Machine Learning performance - source “The Role of Machine Learning in Cybersecurity“ https://doi.org/10.1145/3545574</figcaption>
 </figure>
@@ -51,11 +51,11 @@ Each of these three metrics are calculated for each individual ATT&CK technique.
 
 To compare the performance of each model, all three (SciBERT, BERT, GPT-2) were trained to perform single-label classification on ten epochs of a dataset that combined the TRAM tool’s embedded training data with the annotated CTI reports.
 
-![Precision, Recall, and F1-score comparison between SciBERT and Logistic Regression models](https://github.com/center-for-threat-informed-defense/tram-private/assets/94643257/c2044334-3eef-4e7e-9651-e9ba75be8a82)
+![Precision, Recall, and F1-score comparison between SciBERT and Logistic Regression models](https://github.com/center-for-threat-informed-defense/tram/assets/320904/40f293d4-22fd-4881-93e6-c376e8ddea9b)
 
 The results show SciBERT performs best during the first epoch and reaches peak performance more quickly than the other two. This is likely because its vocabulary is more aligned with the vocabulary of our data, and by extension, the kinds of documents on which the final model will be applied. As a result, we selected SciBERT as the best performing LLM architecture to integrate into TRAM. 
 
-<img width="503" align="center" alt="Precision, Recall, and F1-score comparison between SciBERT and Logistic Regression models" src="https://github.com/center-for-threat-informed-defense/tram-private/assets/94643257/fb9bc569-1b79-4f8d-b6c5-43c7a56a9da0">
+<img width="503" align="center" alt="Precision, Recall, and F1-score comparison between SciBERT and Logistic Regression models" src="https://github.com/center-for-threat-informed-defense/tram/assets/320904/7751a7b7-7417-4e5c-b56b-3332b54c88f3">
 
 The fine-tuned SciBERT model shows improvement over the logistic regression model in all but one area where we measured precision, recall, and F1-score. For TRAM users this means our new LLM correctly identified the correct ATT&CK technique 88 of 100 times; and missed finding 12 techniques out of 100 samples. F1 score indicates a balance between precision and recall scores.
 
