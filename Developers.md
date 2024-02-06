@@ -64,9 +64,11 @@ containerized version is recommended for production use.
     tram pipeline train --model nn_cls
     ```
 
-9. Download the pre-trained BERT model.
+9. Download the pre-trained tokenizer and BERT models.
 
     ```sh
+    python3 -c "import os; import transformers; mdl = transformers.AutoTokenizer.from_pretrained('allenai/scibert_scivocab_uncased'); mdl.save_pretrained('data/ml-models/priv-allenai-scibert-scivocab-uncased')"
+
     curl -L "https://ctidtram.blob.core.windows.net/tram-models/single-label-202308303/config.json" \
         -o data/ml-models/bert_model/config.json
     curl -L "https://ctidtram.blob.core.windows.net/tram-models/single-label-202308303/pytorch_model.bin" \
