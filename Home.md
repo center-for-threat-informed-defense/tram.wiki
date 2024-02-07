@@ -23,4 +23,4 @@ The primary way to use TRAM is to install the web application. For machine learn
  
 * [Web App Installation:](../Installation) The web application lets you upload documents, run the machine learning system, and view the techniques that it discovers.
 
-* [Jupyter Notebooks:](../../tree/main/user_notebooks) These notebooks contain code that you can run to fine-tune each model with additional data. Fine tuning requires high-end GPUs in your environment, or you can use the "Open in Colab" button in the notebook to run it on Google's Colab service, which offers both paid and free tiers for accessing GPUs.
+* [Jupyter Notebooks](https://github.com/center-for-threat-informed-defense/tram/wiki/Large-Language-Models#jupyter-notebooks) These notebooks contain code that you can run to fine-tune each model with additional data. Fine tuning requires high-end GPUs in your environment, or you can use the "Open in Colab" button in the notebook to run it on Google's Colab service, which offers both paid and free tiers for accessing GPUs.
