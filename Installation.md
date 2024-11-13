@@ -19,7 +19,7 @@
     * Run this command from the same directory where you downloaded
       `docker-compose.yml`:
         ```shell
-        $ docker-compose up
+        $ docker compose up
         ```
     * The first time you run this command, it will download about 1GB of Docker
       images. This requires a connection to the internet. If your environment
@@ -36,7 +36,7 @@
    the password that you specified in `docker-compose.yml`.
    ![Screenshot 2023-08-27 at 7 26 18 PM](https://github.com/center-for-threat-informed-defense/tram/assets/320904/1da07cce-7d7b-4deb-8e0c-0b87ce1b9e9c)
 
-6. To shut down TRAM, type <kbd>Ctrl+C</kbd> in the shell where `docker-compose
+6. To shut down TRAM, type <kbd>Ctrl+C</kbd> in the shell where `docker compose
    up` is running.
 
 # Environment Variables
